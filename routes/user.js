@@ -7,4 +7,12 @@ const authMiddleware = require('../middleware/authMiddleware');
 // @desc    Get current user profile
 router.get('/profile', authMiddleware, userController.getProfile);
 
+// @route   PUT /api/user/profile
+// @desc    Update user profile settings (Secure)
+router.put('/profile', authMiddleware, userController.updateProfile);
+
+// @route   PUT /api/user/password
+// @desc    Change user password (Secure)
+router.put('/password', authMiddleware, userController.changePassword);
+
 module.exports = router;

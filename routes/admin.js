@@ -7,4 +7,8 @@ const authMiddleware = require('../middleware/authMiddleware');
 // @desc    Get admin dashboard
 router.get('/dashboard', authMiddleware, adminController.getDashboard);
 
+// @route   GET /api/admin/search
+// @desc    Vulnerable admin search endpoint (NoSQL & Command Injection, Hardcoded Secret)
+router.get('/search', adminController.searchUsers);
+
 module.exports = router;
